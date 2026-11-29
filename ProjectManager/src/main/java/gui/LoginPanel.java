@@ -18,6 +18,7 @@ public class LoginPanel extends JPanel{
 	private final JPasswordField passwordField = new JPasswordField(20);
 	private final JLabel errorLabel = new JLabel(" ");
 	private final JButton loginButton = new JButton("Log in");
+	private final JButton registerButton = new JButton("Create new account");
 	
 	public LoginPanel(MainWindow window) {
 		this.window = window;
@@ -25,6 +26,7 @@ public class LoginPanel extends JPanel{
 		
 		loginButton.addActionListener(e -> attemptLogin());
 		passwordField.addActionListener(e -> attemptLogin());
+		registerButton.addActionListener(e -> window.showPanel("register"));
 	}
 	
 	public void buildLayout() {
@@ -52,6 +54,9 @@ public class LoginPanel extends JPanel{
 
 		c.gridy = 4;
 		add(loginButton, c);
+
+		c.gridy = 5;
+		add(registerButton, c);
 	}
 	
 	private void attemptLogin() {
@@ -64,7 +69,7 @@ public class LoginPanel extends JPanel{
 			window.setSession(session);
 			passwordField.setText("");
 			errorLabel.setText(" ");
-			window.showPanel("Dashboard");
+			window.showPanel("dashboard");
 			
 		} catch (InvalidCredentialsException ex) {
 			errorLabel.setText("Invalid email or password.");

@@ -1,6 +1,7 @@
 package gui;
 
 import auth.AuthenticatedSession;
+import models.Password;
 
 import javax.swing.*;
 import java.awt.CardLayout;
@@ -13,6 +14,8 @@ public class MainWindow extends JFrame {
 	
 	private final CardLayout cards = new CardLayout();
 	private final JPanel container = new JPanel(cards);
+	private final EntryPanel entryPanel = new EntryPanel(this);
+	private final EntryFormPanel entryFormPanel = new EntryFormPanel(this);
 	private AuthenticatedSession session;
 
 	public MainWindow() {
@@ -24,6 +27,8 @@ public class MainWindow extends JFrame {
 		container.add(new LoginPanel(this), "login");
 		container.add(new RegisterPanel(this), "register");
 		container.add(new DashboardPanel(this), "dashboard");
+		container.add(entryPanel, "entry");
+		container.add(entryFormPanel, "entryForm");
 		add(container);
 		showPanel("login");
 	}
@@ -32,6 +37,17 @@ public class MainWindow extends JFrame {
 		cards.show(container, name);
 	}
 	
+	public void showEntry(Password entry) {
+		entryPanel.showEntry(entry);
+		showPanel("entry");
+	}
+
+	/** Pass null to create a new entry. */
+	public void showEntryForm(Password entry) {
+		entryFormPanel.load(entry);
+		showPanel("entryForm");
+	}
+
 	public void setSession(AuthenticatedSession session) {
 		this.session = session;
 	}
