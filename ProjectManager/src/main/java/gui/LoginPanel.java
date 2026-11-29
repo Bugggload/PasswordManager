@@ -9,7 +9,9 @@ import java.awt.*;
 import java.sql.SQLException;
 import java.util.Arrays;
 
-/** Email + master password login, with a link to registration. */
+/** Email + master password login, with a link to registration.
+ *  FR-1: User Authentication & Vault Access (login portion)
+ */
 public class LoginPanel extends JPanel
 {
     private static final long serialVersionUID = 1L;
@@ -62,6 +64,7 @@ public class LoginPanel extends JPanel
         add(registerButton, c);
     }
 
+    // FR-1: Authenticates user with email and master password, grants vault access
     private void attemptLogin()
     {
         String email = emailField.getText().trim();

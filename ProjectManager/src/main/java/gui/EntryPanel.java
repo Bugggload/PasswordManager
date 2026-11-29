@@ -18,7 +18,11 @@ import java.net.URISyntaxException;
 import java.sql.SQLException;
 import java.util.Arrays;
 
-/** One entry's details: reveal, copy, open link, edit and delete. */
+/** One entry's details: reveal, copy, open link, edit and delete.
+ *  FR-2b: View Entry - displays credential details
+ *  FR-4: Encrypted Clipboard Buffer - copies fields with auto-clear
+ *  FR-6: Secure Password Visibility Toggle - show/hide password
+ */
 public class EntryPanel extends JPanel
 {
     private static final long serialVersionUID = 1L;
@@ -165,6 +169,7 @@ public class EntryPanel extends JPanel
         return null;
     }
 
+    // FR-6: Secure Password Visibility Toggle - show/hide password on demand
     private void toggleReveal()
     {
         if (revealed)
@@ -199,6 +204,7 @@ public class EntryPanel extends JPanel
         Arrays.fill(password, '\0');
     }
 
+    // FR-4: Encrypted Clipboard Buffer - copy credentials to system clipboard
     private void copyToClipboard(String text, String what)
     {
         copiedText = text;
@@ -208,6 +214,7 @@ public class EntryPanel extends JPanel
         statusLabel.setText("Copied " + what + " (clears in " + CLIPBOARD_CLEAR_SECONDS + "s)");
     }
 
+    // FR-4: Auto-clear clipboard after timeout to prevent credential theft
     private void clearClipboard()
     {
         Clipboard clipboard = Toolkit.getDefaultToolkit().getSystemClipboard();

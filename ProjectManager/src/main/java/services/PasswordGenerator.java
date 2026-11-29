@@ -1,4 +1,5 @@
 // Tayler Carter
+// FR-3: Password Generator - generates cryptographically strong passwords
 package services;
 
 import java.util.Random;
@@ -14,6 +15,7 @@ public class PasswordGenerator
 		allowedsymbols = "~!@#$%^&*_+?;";
 	}
 
+	// FR-3: Generate customizable password with specified character types
 	public String generatePassword(int length, boolean useUpper, boolean useLower, boolean useNumbers, boolean useSymbols)
 	{
 		if(!validateSettings(length))

@@ -18,6 +18,9 @@ import java.util.List;
 /**
  * The logged-in user's saved passwords. The user ID always comes from the session, never a parameter,
  * so another user's entries are simply "not found". Plaintext passwords are char[]; callers wipe them.
+ * FR-2: Credential Management (Create, Read, Update, Delete)
+ * FR-5: Vault Data Encryption (encrypts on save)
+ * FR-8: Vault Data Decryption (decrypts on load/reveal)
  */
 public final class VaultService
 {
@@ -27,7 +30,8 @@ public final class VaultService
     {
     }
 
-    /** @return the saved entry with its new ID (password encrypted) */
+    /** FR-2a: Create Entry - saves new credential with encrypted password
+     *  @return the saved entry with its new ID (password encrypted) */
     public static Password addEntry(AuthenticatedSession session, String title, String username,
                                     char[] plaintextPassword, String url, String remarks) throws SQLException
     {
@@ -40,7 +44,7 @@ public final class VaultService
         return entry;
     }
 
-    /** Passwords stay encrypted; use revealPassword to see one. */
+    /** FR-2b: View Entries - retrieves all credentials for the user (passwords stay encrypted) */
     public static List<Password> listEntries(AuthenticatedSession session) throws SQLException
     {
         requireSession(session);
@@ -48,9 +52,10 @@ public final class VaultService
         return PasswordTableDQL.getPasswordsByUserID(session.getUserID());
     }
 
-    /**
-     * @return the plaintext; wipe it once shown
-     * @throws DecryptionException the stored entry was tampered with or corrupted
+    /** FR-6: Secure Password Visibility Toggle + FR-8: Vault Data Decryption
+     *  Decrypts and reveals the plaintext password for viewing/copying
+     *  @return the plaintext; wipe it once shown
+     *  @throws DecryptionException the stored entry was tampered with or corrupted
      */
     public static char[] revealPassword(AuthenticatedSession session, int passwordID) throws SQLException, DecryptionException
     {
@@ -71,7 +76,8 @@ public final class VaultService
         }
     }
 
-    /** @param newPassword null keeps the current password; otherwise it's re-encrypted with a fresh nonce */
+    /** FR-2c: Edit Entry - updates credential with optional password re-encryption
+     *  @param newPassword null keeps the current password; otherwise it's re-encrypted with a fresh nonce */
     public static void updateEntry(AuthenticatedSession session, int passwordID, String title, String username,
                                    char[] newPassword, String url, String remarks) throws SQLException
     {
@@ -87,6 +93,7 @@ public final class VaultService
         PasswordTableDML.updatePassword(new Password(passwordID, userID, title, username, encrypted, url, remarks));
     }
 
+    /** FR-2d: Delete Entry - removes credential from vault */
     public static void deleteEntry(AuthenticatedSession session, int passwordID) throws SQLException
     {
         requireSession(session);
@@ -106,6 +113,7 @@ public final class VaultService
             .orElseThrow(() -> new RecordNotFoundException("No password entry " + passwordID + " for this user"));
     }
 
+    // FR-5: Vault Data Encryption - encrypts passwords using AES-256-GCM with fresh nonce
     private static EncryptedData encryptPassword(AuthenticatedSession session, char[] plaintextPassword)
     {
         if (plaintextPassword == null || plaintextPassword.length == 0)

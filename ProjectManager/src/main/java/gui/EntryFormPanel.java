@@ -12,7 +12,12 @@ import java.awt.event.ComponentEvent;
 import java.sql.SQLException;
 import java.util.Arrays;
 
-/** Create form when editing is null, edit form otherwise. */
+/** Create form when editing is null, edit form otherwise.
+ *  FR-2a: Create Entry - form for adding new credentials
+ *  FR-2c: Edit Entry - form for updating existing credentials
+ *  FR-3: Password Generator - generates strong passwords
+ *  FR-6: Secure Password Visibility Toggle - show/hide while typing
+ */
 public class EntryFormPanel extends JPanel
 {
     private static final long serialVersionUID = 1L;
@@ -41,7 +46,9 @@ public class EntryFormPanel extends JPanel
         this.window = window;
         buildLayout();
 
+        // FR-6: Toggle password visibility while editing
         revealButton.addActionListener(e -> setPasswordVisible(passwordField.getEchoChar() != 0));
+        // FR-3: Generate strong 16-character password with all character types
         generateButton.addActionListener(e -> {
             passwordField.setText(generator.generatePassword(GENERATED_LENGTH, true, true, true, true));
             setPasswordVisible(true);

@@ -15,7 +15,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** Searchable list of the user's entries, with the Settings menu and Create Entry button. */
+/** Searchable list of the user's entries, with the Settings menu and Create Entry button.
+ *  FR-2a: Create Entry - button to add new credentials
+ *  FR-7: Credential Search & Filtering - real-time search across all entries
+ */
 public class DashboardPanel extends JPanel
 {
     private static final long serialVersionUID = 1L;
@@ -31,7 +34,9 @@ public class DashboardPanel extends JPanel
         this.window = window;
         buildLayout();
 
+        // FR-2a: Create new entry
         createEntryButton.addActionListener(e -> window.showEntryForm(null));
+        // FR-7: Real-time search filtering as user types
         searchField.getDocument().addDocumentListener(new DocumentListener() {
             public void insertUpdate(DocumentEvent e) { renderEntries(); }
             public void removeUpdate(DocumentEvent e) { renderEntries(); }

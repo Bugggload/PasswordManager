@@ -8,7 +8,9 @@ import java.awt.*;
 import java.sql.SQLException;
 import java.util.Arrays;
 
-/** New account form. Returns to login once the account is created. */
+/** New account form. Returns to login once the account is created.
+ *  FR-1: User Authentication & Vault Access (registration portion)
+ */
 public class RegisterPanel extends JPanel
 {
     private static final long serialVersionUID = 1L;
@@ -68,6 +70,7 @@ public class RegisterPanel extends JPanel
         c.gridx = 1; add(field, c);
     }
 
+    // FR-1: Creates new user account with email and master password
     private void attemptRegister()
     {
         char[] password = passwordField.getPassword();
