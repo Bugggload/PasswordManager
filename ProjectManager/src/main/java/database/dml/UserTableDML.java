@@ -8,7 +8,7 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Statement;
 
-/** Writes to PasswordManagerUsers. Each method has an overload taking a Connection for use in transactions. */
+/** Writes to PasswordManagerUsers. insertUser also takes a Connection for use in transactions. */
 public final class UserTableDML
 {
     private UserTableDML()
@@ -48,17 +48,10 @@ public final class UserTableDML
     /** Throws RecordNotFoundException if no user has that ID. */
     public static void updateUser(User user) throws SQLException
     {
-        try (Connection connection = DatabaseConnection.getConnection())
-        {
-            updateUser(connection, user);
-        }
-    }
-
-    public static void updateUser(Connection connection, User user) throws SQLException
-    {
         String sql = "UPDATE PasswordManagerUsers SET Email = ?, FirstName = ?, LastName = ?, Remarks = ? WHERE PKUserID = ?";
 
-        try (PreparedStatement statement = connection.prepareStatement(sql))
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql))
         {
             statement.setString(1, user.getEmail());
             statement.setString(2, user.getFirstName());
@@ -73,17 +66,10 @@ public final class UserTableDML
     /** Also permanently deletes the user's vault and all their passwords (ON DELETE CASCADE). */
     public static void deleteUser(int userID) throws SQLException
     {
-        try (Connection connection = DatabaseConnection.getConnection())
-        {
-            deleteUser(connection, userID);
-        }
-    }
-
-    public static void deleteUser(Connection connection, int userID) throws SQLException
-    {
         String sql = "DELETE FROM PasswordManagerUsers WHERE PKUserID = ?";
 
-        try (PreparedStatement statement = connection.prepareStatement(sql))
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql))
         {
             statement.setInt(1, userID);
 

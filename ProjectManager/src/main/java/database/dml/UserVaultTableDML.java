@@ -44,17 +44,10 @@ public final class UserVaultTableDML
     /** Replaces salt, KDF params and encrypted vault key (master password change). */
     public static void updateVault(UserVault vault) throws SQLException
     {
-        try (Connection connection = DatabaseConnection.getConnection())
-        {
-            updateVault(connection, vault);
-        }
-    }
-
-    public static void updateVault(Connection connection, UserVault vault) throws SQLException
-    {
         String sql = "UPDATE UserVaults SET KdfSalt = ?, KdfMemoryKiB = ?, KdfIterations = ?, KdfParallelism = ?, VaultKeyNonce = ?, EncryptedVaultKey = ? WHERE FKUserID = ?";
 
-        try (PreparedStatement statement = connection.prepareStatement(sql))
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql))
         {
             statement.setBytes(1, vault.kdfSalt());
             statement.setInt(2, vault.kdfParams().memoryKiB());

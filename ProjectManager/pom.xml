@@ -52,7 +52,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.5.0</version>
                 <configuration>
-                    <mainClass>gui.MainApp</mainClass>
+                    <mainClass>gui.MainWindow</mainClass>
                 </configuration>
             </plugin>
         </plugins>

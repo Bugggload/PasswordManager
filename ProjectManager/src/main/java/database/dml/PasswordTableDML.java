@@ -54,17 +54,10 @@ public final class PasswordTableDML
     /** Throws RecordNotFoundException if the entry doesn't exist or belongs to another user. */
     public static void updatePassword(Password entry) throws SQLException
     {
-        try (Connection connection = DatabaseConnection.getConnection())
-        {
-            updatePassword(connection, entry);
-        }
-    }
-
-    public static void updatePassword(Connection connection, Password entry) throws SQLException
-    {
         String sql = "UPDATE PasswordManagerPasswords SET Title = ?, Username = ?, PasswordCiphertext = ?, PasswordNonce = ?, URL = ?, Remarks = ? WHERE PKPasswordID = ? AND FKUserID = ?";
 
-        try (PreparedStatement statement = connection.prepareStatement(sql))
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql))
         {
             statement.setString(1, entry.getTitle());
             statement.setString(2, entry.getUsername());
@@ -83,17 +76,10 @@ public final class PasswordTableDML
     /** Deletes one entry. Throws RecordNotFoundException if it doesn't exist or belongs to another user. */
     public static void deletePassword(int passwordID, int userID) throws SQLException
     {
-        try (Connection connection = DatabaseConnection.getConnection())
-        {
-            deletePassword(connection, passwordID, userID);
-        }
-    }
-
-    public static void deletePassword(Connection connection, int passwordID, int userID) throws SQLException
-    {
         String sql = "DELETE FROM PasswordManagerPasswords WHERE PKPasswordID = ? AND FKUserID = ?";
 
-        try (PreparedStatement statement = connection.prepareStatement(sql))
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql))
         {
             statement.setInt(1, passwordID);
             statement.setInt(2, userID);
