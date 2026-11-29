@@ -21,10 +21,11 @@ public class MainWindow extends JFrame {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setLocationRelativeTo(null);
 		
-		container.add(new LoginPanel(this), "Login");
-		container.add(new DashboardPanel(this), "Dashboard");
+		container.add(new LoginPanel(this), "login");
+		container.add(new RegisterPanel(this), "register");
+		container.add(new DashboardPanel(this), "dashboard");
 		add(container);
-		showPanel("Login");
+		showPanel("login");
 	}
 	
 	public void showPanel(String name) {
@@ -42,6 +43,6 @@ public class MainWindow extends JFrame {
 	public void logout() {
 		if(session != null) session.lock();
 		session = null;
-		showPanel("Login");
+		showPanel("login");
 	}
 }
