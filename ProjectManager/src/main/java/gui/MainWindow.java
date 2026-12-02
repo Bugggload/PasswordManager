@@ -41,7 +41,7 @@ public class MainWindow extends JFrame
 
     public MainWindow()
     {
-        setTitle("Password Manager");
+        setTitle("Pass Bank");
         setSize(720, 480);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
