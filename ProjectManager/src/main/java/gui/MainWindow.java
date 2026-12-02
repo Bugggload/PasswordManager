@@ -34,7 +34,6 @@ public class MainWindow extends JFrame
             FlatDarculaLaf.updateUI();
         	
         } catch (Exception e) {
-            e.printStackTrace();
         }
         SwingUtilities.invokeLater(() -> new MainWindow().setVisible(true));
     }
