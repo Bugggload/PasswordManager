@@ -5,6 +5,11 @@ import models.Password;
 
 import javax.swing.*;
 import java.awt.CardLayout;
+import java.awt.Insets;
+
+import database.DatabaseConnection;
+import java.nio.file.Path;
+import com.formdev.flatlaf.FlatDarculaLaf;
 
 /** The app window. Swaps between screens and holds the logged-in session. */
 public class MainWindow extends JFrame
@@ -19,6 +24,18 @@ public class MainWindow extends JFrame
 
     public static void main(String[] args)
     {
+        try {
+            FlatDarculaLaf.setup();
+            
+            UIManager.put("ScrollBar.thumbArc", 999);
+            UIManager.put("ScrollBar.thumbInsets", new Insets( 2, 2, 2, 2 ) );
+        	
+        	DatabaseConnection.setDatabasePath(Path.of("passwordmanager.db"));
+            FlatDarculaLaf.updateUI();
+        	
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         SwingUtilities.invokeLater(() -> new MainWindow().setVisible(true));
     }
 
